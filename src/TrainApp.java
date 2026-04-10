@@ -1,77 +1,68 @@
-import java.util.*;
-
-class CargoSafetyException extends RuntimeException {
-    public CargoSafetyException(String message) {
-        super(message);
-    }
-}
-
-class GoodsBogie {
+class Bogie {
     private String type;
-    private String cargo;
+    private int capacity;
 
-    public GoodsBogie(String type) {
+    public Bogie(String type, int capacity) {
         this.type = type;
+        this.capacity = capacity;
     }
 
     public String getType() {
         return type;
     }
 
-    public String getCargo() {
-        return cargo;
-    }
-
-    public void assignCargo(String cargo) {
-        try {
-            if (type.equalsIgnoreCase("Rectangular") &&
-                    cargo.equalsIgnoreCase("Petroleum")) {
-
-                throw new CargoSafetyException(
-                        "Unsafe Assignment: Rectangular bogie cannot carry Petroleum");
-            }
-
-            this.cargo = cargo;
-            System.out.println("✅ Cargo assigned successfully: " + cargo);
-
-        } catch (CargoSafetyException e) {
-            System.out.println("❌ Error: " + e.getMessage());
-
-        } finally {
-            System.out.println("ℹ️ Cargo assignment attempt completed for bogie type: " + type);
-        }
+    public int getCapacity() {
+        return capacity;
     }
 
     @Override
     public String toString() {
-        return "Type: " + type + " | Cargo: " + (cargo == null ? "None" : cargo);
+        return type + " (" + capacity + ")";
     }
 }
+import java.util.*;
+import java.util.stream.Collectors;
 
-public class TrainApp {
+public class TrainConsistManagement {
 
     public static void main(String[] args) {
 
-        // Create bogies
-        GoodsBogie b1 = new GoodsBogie("Cylindrical");
-        GoodsBogie b2 = new GoodsBogie("Rectangular");
+        // 1. Create large dataset
+        List<Bogie> bogies = new ArrayList<>();
+
+        for (int i = 0; i < 100000; i++) {
+            bogies.add(new Bogie("Sleeper", 72));
+            bogies.add(new Bogie("AC Chair", 60));
+            bogies.add(new Bogie("First Class", 40));
+        }
+
+        long startLoop = System.nanoTime();
+
+        List<Bogie> loopResult = new ArrayList<>();
+        for (Bogie b : bogies) {
+            if (b.getCapacity() > 60) {
+                loopResult.add(b);
+            }
+        }
+
+        long endLoop = System.nanoTime();
+        long loopTime = endLoop - startLoop;
 
 
-        System.out.println("\nAssigning Petroleum to Cylindrical:");
-        b1.assignCargo("Petroleum");
+        long startStream = System.nanoTime();
+
+        List<Bogie> streamResult = bogies.stream()
+                .filter(b -> b.getCapacity() > 60)
+                .collect(Collectors.toList());
+
+        long endStream = System.nanoTime();
+        long streamTime = endStream - startStream;
 
 
-        System.out.println("\nAssigning Petroleum to Rectangular:");
-        b2.assignCargo("Petroleum");
+        System.out.println("Loop Time: " + loopTime + " ns");
+        System.out.println("Stream Time: " + streamTime + " ns");
 
-        System.out.println("\nAssigning Coal to Rectangular:");
-        b2.assignCargo("Coal");
-
-
-        System.out.println("\n--- Final Bogie Status ---");
-        System.out.println(b1);
-        System.out.println(b2);
-
-        System.out.println("\nProgram continues safely after handling exceptions.");
+        System.out.println("Loop Result Size: " + loopResult.size());
+        System.out.println("Stream Result Size: " + streamResult.size());
     }
 }
