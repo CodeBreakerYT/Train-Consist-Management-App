@@ -1,77 +1,31 @@
-import java.util.*;
-
-class CargoSafetyException extends RuntimeException {
-    public CargoSafetyException(String message) {
-        super(message);
-    }
-}
-
-class GoodsBogie {
-    private String type;
-    private String cargo;
-
-    public GoodsBogie(String type) {
-        this.type = type;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public String getCargo() {
-        return cargo;
-    }
-
-    public void assignCargo(String cargo) {
-        try {
-            if (type.equalsIgnoreCase("Rectangular") &&
-                    cargo.equalsIgnoreCase("Petroleum")) {
-
-                throw new CargoSafetyException(
-                        "Unsafe Assignment: Rectangular bogie cannot carry Petroleum");
-            }
-
-            this.cargo = cargo;
-            System.out.println("✅ Cargo assigned successfully: " + cargo);
-
-        } catch (CargoSafetyException e) {
-            System.out.println("❌ Error: " + e.getMessage());
-
-        } finally {
-            System.out.println("ℹ️ Cargo assignment attempt completed for bogie type: " + type);
-        }
-    }
-
-    @Override
-    public String toString() {
-        return "Type: " + type + " | Cargo: " + (cargo == null ? "None" : cargo);
-    }
-}
+import java.util.HashMap;
+import java.util.Map;
 
 public class TrainApp {
-
     public static void main(String[] args) {
-
-        // Create bogies
-        GoodsBogie b1 = new GoodsBogie("Cylindrical");
-        GoodsBogie b2 = new GoodsBogie("Rectangular");
+        System.out.println("=== Train Consist Management App ===");
+        System.out.println("--- UC6: Mapping Bogies to Capacity ---");
 
 
-        System.out.println("\nAssigning Petroleum to Cylindrical:");
-        b1.assignCargo("Petroleum");
+        Map<String, Integer> bogieCapacityMap = new HashMap<>();
 
 
-        System.out.println("\nAssigning Petroleum to Rectangular:");
-        b2.assignCargo("Petroleum");
+        bogieCapacityMap.put("Sleeper", 72);
+        bogieCapacityMap.put("AC Chair", 56);
+        bogieCapacityMap.put("First Class", 24);
+        bogieCapacityMap.put("Cargo", 1000);
 
-        System.out.println("\nAssigning Coal to Rectangular:");
-        b2.assignCargo("Coal");
+        System.out.println("Bogie capacities successfully registered.\n");
+
+        System.out.println("Quick Lookup: Capacity of 'Sleeper' is " + bogieCapacityMap.get("Sleeper") + " seats.");
 
 
-        System.out.println("\n--- Final Bogie Status ---");
-        System.out.println(b1);
-        System.out.println(b2);
+        System.out.println("\n--- Train Capacity Registry Summary ---");
+        for (Map.Entry<String, Integer> entry : bogieCapacityMap.entrySet()) {
+            System.out.println("Bogie Type: " + entry.getKey() + " | Capacity: " + entry.getValue());
+        }
 
-        System.out.println("\nProgram continues safely after handling exceptions.");
+        System.out.println("\nTotal Bogie Types Registered: " + bogieCapacityMap.size());
+        System.out.println("UC6 Operations Completed. Attribute mapping successful.");
     }
 }
