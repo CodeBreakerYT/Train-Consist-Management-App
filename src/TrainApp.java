@@ -1,77 +1,50 @@
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
-class CargoSafetyException extends RuntimeException {
-    public CargoSafetyException(String message) {
-        super(message);
-    }
-}
+class Bogie {
+    String name;
+    int capacity;
 
-class GoodsBogie {
-    private String type;
-    private String cargo;
-
-    public GoodsBogie(String type) {
-        this.type = type;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public String getCargo() {
-        return cargo;
-    }
-
-    public void assignCargo(String cargo) {
-        try {
-            if (type.equalsIgnoreCase("Rectangular") &&
-                    cargo.equalsIgnoreCase("Petroleum")) {
-
-                throw new CargoSafetyException(
-                        "Unsafe Assignment: Rectangular bogie cannot carry Petroleum");
-            }
-
-            this.cargo = cargo;
-            System.out.println("✅ Cargo assigned successfully: " + cargo);
-
-        } catch (CargoSafetyException e) {
-            System.out.println("❌ Error: " + e.getMessage());
-
-        } finally {
-            System.out.println("ℹ️ Cargo assignment attempt completed for bogie type: " + type);
-        }
+    public Bogie(String name, int capacity) {
+        this.name = name;
+        this.capacity = capacity;
     }
 
     @Override
     public String toString() {
-        return "Type: " + type + " | Cargo: " + (cargo == null ? "None" : cargo);
+        return String.format("%-15s | Capacity: %d seats", name, capacity);
     }
 }
 
 public class TrainApp {
-
     public static void main(String[] args) {
+        System.out.println("=== Train Consist Management App ===");
+        System.out.println("--- UC7: Sorting Bogies by Capacity ---");
 
-        // Create bogies
-        GoodsBogie b1 = new GoodsBogie("Cylindrical");
-        GoodsBogie b2 = new GoodsBogie("Rectangular");
+        List<Bogie> passengerBogies = new ArrayList<>();
 
+        passengerBogies.add(new Bogie("First Class", 24));
+        passengerBogies.add(new Bogie("Sleeper", 72));
+        passengerBogies.add(new Bogie("AC Chair", 56));
+        passengerBogies.add(new Bogie("General", 90));
 
-        System.out.println("\nAssigning Petroleum to Cylindrical:");
-        b1.assignCargo("Petroleum");
-
-
-        System.out.println("\nAssigning Petroleum to Rectangular:");
-        b2.assignCargo("Petroleum");
-
-        System.out.println("\nAssigning Coal to Rectangular:");
-        b2.assignCargo("Coal");
+        System.out.println("\nOriginal Consist (Unsorted):");
+        passengerBogies.forEach(System.out::println);
 
 
-        System.out.println("\n--- Final Bogie Status ---");
-        System.out.println(b1);
-        System.out.println(b2);
+        passengerBogies.sort(Comparator.comparingInt(b -> b.capacity));
 
-        System.out.println("\nProgram continues safely after handling exceptions.");
+        System.out.println("\nSorted Consist (By Capacity - Ascending):");
+        System.out.println("-------------------------------------------");
+        for (Bogie b : passengerBogies) {
+            System.out.println(b);
+        }
+
+        passengerBogies.sort(Comparator.comparingInt((Bogie b) -> b.capacity).reversed());
+        System.out.println("\nPlanning View (High Capacity First):");
+        passengerBogies.forEach(System.out::println);
+
+        System.out.println("\nUC7 Operations Completed. Business logic applied to sorting.");
     }
 }
