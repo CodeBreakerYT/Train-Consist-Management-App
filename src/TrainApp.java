@@ -1,77 +1,34 @@
-import java.util.*;
-
-class CargoSafetyException extends RuntimeException {
-    public CargoSafetyException(String message) {
-        super(message);
-    }
-}
-
-class GoodsBogie {
-    private String type;
-    private String cargo;
-
-    public GoodsBogie(String type) {
-        this.type = type;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public String getCargo() {
-        return cargo;
-    }
-
-    public void assignCargo(String cargo) {
-        try {
-            if (type.equalsIgnoreCase("Rectangular") &&
-                    cargo.equalsIgnoreCase("Petroleum")) {
-
-                throw new CargoSafetyException(
-                        "Unsafe Assignment: Rectangular bogie cannot carry Petroleum");
-            }
-
-            this.cargo = cargo;
-            System.out.println("✅ Cargo assigned successfully: " + cargo);
-
-        } catch (CargoSafetyException e) {
-            System.out.println("❌ Error: " + e.getMessage());
-
-        } finally {
-            System.out.println("ℹ️ Cargo assignment attempt completed for bogie type: " + type);
-        }
-    }
-
-    @Override
-    public String toString() {
-        return "Type: " + type + " | Cargo: " + (cargo == null ? "None" : cargo);
-    }
-}
+import java.util.LinkedList;
 
 public class TrainApp {
-
     public static void main(String[] args) {
+        System.out.println("=== Train Consist Management App ===");
+        System.out.println("--- UC4: Maintaining Physical Bogie Sequence ---");
 
-        // Create bogies
-        GoodsBogie b1 = new GoodsBogie("Cylindrical");
-        GoodsBogie b2 = new GoodsBogie("Rectangular");
+        LinkedList<String> trainConsist = new LinkedList<>();
 
+        trainConsist.add("Engine");
+        trainConsist.add("Sleeper");
+        trainConsist.add("AC Coach");
+        trainConsist.add("Cargo");
+        trainConsist.add("Guard");
 
-        System.out.println("\nAssigning Petroleum to Cylindrical:");
-        b1.assignCargo("Petroleum");
+        System.out.println("Initial Sequence: " + trainConsist);
 
+        System.out.println("\n--- Operational Update: Attaching Pantry Car ---");
+        trainConsist.add(2, "Pantry Car");
+        System.out.println("Sequence after adding Pantry: " + trainConsist);
 
-        System.out.println("\nAssigning Petroleum to Rectangular:");
-        b2.assignCargo("Petroleum");
+        System.out.println("\n--- Maintenance: Detaching Head and Tail ---");
+        String removedFirst = trainConsist.removeFirst();
+        String removedLast = trainConsist.removeLast();
 
-        System.out.println("\nAssigning Coal to Rectangular:");
-        b2.assignCargo("Coal");
+        System.out.println("Detached: " + removedFirst + " (Front) and " + removedLast + " (Rear)");
 
+        System.out.println("\n--- Final Train Formation ---");
+        System.out.println("Final Consist: " + trainConsist);
+        System.out.println("Total Bogies: " + trainConsist.size());
 
-        System.out.println("\n--- Final Bogie Status ---");
-        System.out.println(b1);
-        System.out.println(b2);
-
-        System.out.println("\nProgram continues safely after handling exceptions.");
+        System.out.println("\nUC4 Operations Completed. Sequence maintained via Chaining.");
     }
 }
