@@ -1,77 +1,30 @@
-import java.util.*;
-
-class CargoSafetyException extends RuntimeException {
-    public CargoSafetyException(String message) {
-        super(message);
-    }
-}
-
-class GoodsBogie {
-    private String type;
-    private String cargo;
-
-    public GoodsBogie(String type) {
-        this.type = type;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public String getCargo() {
-        return cargo;
-    }
-
-    public void assignCargo(String cargo) {
-        try {
-            if (type.equalsIgnoreCase("Rectangular") &&
-                    cargo.equalsIgnoreCase("Petroleum")) {
-
-                throw new CargoSafetyException(
-                        "Unsafe Assignment: Rectangular bogie cannot carry Petroleum");
-            }
-
-            this.cargo = cargo;
-            System.out.println("✅ Cargo assigned successfully: " + cargo);
-
-        } catch (CargoSafetyException e) {
-            System.out.println("❌ Error: " + e.getMessage());
-
-        } finally {
-            System.out.println("ℹ️ Cargo assignment attempt completed for bogie type: " + type);
-        }
-    }
-
-    @Override
-    public String toString() {
-        return "Type: " + type + " | Cargo: " + (cargo == null ? "None" : cargo);
-    }
-}
+import java.util.HashSet;
+import java.util.Set;
 
 public class TrainApp {
-
     public static void main(String[] args) {
+        System.out.println("=== Train Consist Management App ===");
+        System.out.println("--- UC3: Tracking Unique Bogie IDs ---");
 
-        // Create bogies
-        GoodsBogie b1 = new GoodsBogie("Cylindrical");
-        GoodsBogie b2 = new GoodsBogie("Rectangular");
+        Set<String> bogieIds = new HashSet<>();
 
+        System.out.println("Registering Bogies: BG101, BG102, BG101, BG103...");
 
-        System.out.println("\nAssigning Petroleum to Cylindrical:");
-        b1.assignCargo("Petroleum");
+        bogieIds.add("BG101");
+        bogieIds.add("BG102");
+        bogieIds.add("BG101");
+        bogieIds.add("BG103");
+        bogieIds.add("BG102");
 
+        System.out.println("\n--- Registration Summary ---");
 
-        System.out.println("\nAssigning Petroleum to Rectangular:");
-        b2.assignCargo("Petroleum");
+        System.out.println("Unique Bogie IDs in System: " + bogieIds);
+        System.out.println("Total Unique Count: " + bogieIds.size());
 
-        System.out.println("\nAssigning Coal to Rectangular:");
-        b2.assignCargo("Coal");
+        if (bogieIds.size() < 5) {
+            System.out.println("System Note: Duplicate IDs were detected and automatically rejected.");
+        }
 
-
-        System.out.println("\n--- Final Bogie Status ---");
-        System.out.println(b1);
-        System.out.println(b2);
-
-        System.out.println("\nProgram continues safely after handling exceptions.");
+        System.out.println("\nUC3 Operations Completed. Integrity maintained.");
     }
 }
