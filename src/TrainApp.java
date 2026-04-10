@@ -1,77 +1,35 @@
-import java.util.*;
-
-class CargoSafetyException extends RuntimeException {
-    public CargoSafetyException(String message) {
-        super(message);
-    }
-}
-
-class GoodsBogie {
-    private String type;
-    private String cargo;
-
-    public GoodsBogie(String type) {
-        this.type = type;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public String getCargo() {
-        return cargo;
-    }
-
-    public void assignCargo(String cargo) {
-        try {
-            if (type.equalsIgnoreCase("Rectangular") &&
-                    cargo.equalsIgnoreCase("Petroleum")) {
-
-                throw new CargoSafetyException(
-                        "Unsafe Assignment: Rectangular bogie cannot carry Petroleum");
-            }
-
-            this.cargo = cargo;
-            System.out.println("✅ Cargo assigned successfully: " + cargo);
-
-        } catch (CargoSafetyException e) {
-            System.out.println("❌ Error: " + e.getMessage());
-
-        } finally {
-            System.out.println("ℹ️ Cargo assignment attempt completed for bogie type: " + type);
-        }
-    }
-
-    @Override
-    public String toString() {
-        return "Type: " + type + " | Cargo: " + (cargo == null ? "None" : cargo);
-    }
-}
+import java.util.ArrayList;
+import java.util.List;
 
 public class TrainApp {
-
     public static void main(String[] args) {
+        System.out.println("=== Train Consist Management App ===");
 
-        // Create bogies
-        GoodsBogie b1 = new GoodsBogie("Cylindrical");
-        GoodsBogie b2 = new GoodsBogie("Rectangular");
+        List<String> passengerBogies = new ArrayList<>();
+        System.out.println("Initial Bogie Count: " + passengerBogies.size());
 
+        System.out.println("\n--- Adding Passenger Bogies ---");
 
-        System.out.println("\nAssigning Petroleum to Cylindrical:");
-        b1.assignCargo("Petroleum");
+        passengerBogies.add("Sleeper");
+        passengerBogies.add("AC Chair");
+        passengerBogies.add("First Class");
 
+        System.out.println("Current Consist: " + passengerBogies);
 
-        System.out.println("\nAssigning Petroleum to Rectangular:");
-        b2.assignCargo("Petroleum");
+        System.out.println("\n--- Removing AC Chair ---");
+        passengerBogies.remove("AC Chair");
+        System.out.println("Consist after removal: " + passengerBogies);
 
-        System.out.println("\nAssigning Coal to Rectangular:");
-        b2.assignCargo("Coal");
+        System.out.print("\nChecking for Sleeper bogie... ");
+        if (passengerBogies.contains("Sleeper")) {
+            System.out.println("Result: Sleeper is present in the consist.");
+        } else {
+            System.out.println("Result: Sleeper not found.");
+        }
 
+        System.out.println("\nFinal Consist State: " + passengerBogies);
+        System.out.println("Final Bogie Count: " + passengerBogies.size());
 
-        System.out.println("\n--- Final Bogie Status ---");
-        System.out.println(b1);
-        System.out.println(b2);
-
-        System.out.println("\nProgram continues safely after handling exceptions.");
+        System.out.println("\nUC2 Operations Completed successfully.");
     }
 }
