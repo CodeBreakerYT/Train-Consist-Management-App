@@ -1,45 +1,40 @@
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-class BubbleSortTest {
+class BogieSearchTest {
 
     @Test
-    void testSort_BasicSorting() {
-        int[] arr = {72, 56, 24, 70, 60};
-        BubbleSortUtil.bubbleSort(arr);
+    void testSearch_BogieFound() {
+        String[] arr = {"BG101","BG205","BG309","BG412","BG550"};
 
-        assertArrayEquals(new int[]{24, 56, 60, 70, 72}, arr);
+        assertTrue(BogieSearchUtil.searchBogieById(arr, "BG309"));
     }
 
     @Test
-    void testSort_AlreadySortedArray() {
-        int[] arr = {24, 56, 60, 70, 72};
-        BubbleSortUtil.bubbleSort(arr);
+    void testSearch_BogieNotFound() {
+        String[] arr = {"BG101","BG205","BG309","BG412","BG550"};
 
-        assertArrayEquals(new int[]{24, 56, 60, 70, 72}, arr);
+        assertFalse(BogieSearchUtil.searchBogieById(arr, "BG999"));
     }
 
     @Test
-    void testSort_DuplicateValues() {
-        int[] arr = {72, 56, 56, 24};
-        BubbleSortUtil.bubbleSort(arr);
+    void testSearch_FirstElementMatch() {
+        String[] arr = {"BG101","BG205","BG309","BG412","BG550"};
 
-        assertArrayEquals(new int[]{24, 56, 56, 72}, arr);
+        assertTrue(BogieSearchUtil.searchBogieById(arr, "BG101"));
     }
 
     @Test
-    void testSort_SingleElementArray() {
-        int[] arr = {50};
-        BubbleSortUtil.bubbleSort(arr);
+    void testSearch_LastElementMatch() {
+        String[] arr = {"BG101","BG205","BG309","BG412","BG550"};
 
-        assertArrayEquals(new int[]{50}, arr);
+        assertTrue(BogieSearchUtil.searchBogieById(arr, "BG550"));
     }
 
     @Test
-    void testSort_AllEqualValues() {
-        int[] arr = {40, 40, 40};
-        BubbleSortUtil.bubbleSort(arr);
+    void testSearch_SingleElementArray() {
+        String[] arr = {"BG101"};
 
-        assertArrayEquals(new int[]{40, 40, 40}, arr);
+        assertTrue(BogieSearchUtil.searchBogieById(arr, "BG101"));
     }
 }

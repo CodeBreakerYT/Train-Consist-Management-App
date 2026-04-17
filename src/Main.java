@@ -1,35 +1,20 @@
-// ---------------- UC16: Bubble Sort Implementation ----------------
+// ---------------- UC18: Linear Search ----------------
 
-class BubbleSortUtil {
+class BogieSearchUtil {
 
-    // Bubble Sort method
-    public static void bubbleSort(int[] arr) {
-        int n = arr.length;
+    // Linear Search Method
+    public static boolean searchBogieById(String[] bogieIds, String key) {
 
-        // Outer loop → number of passes
-        for (int i = 0; i < n - 1; i++) {
+        // Traverse array sequentially
+        for (int i = 0; i < bogieIds.length; i++) {
 
-            // Inner loop → compare adjacent elements
-            for (int j = 0; j < n - 1 - i; j++) {
-
-                // If current > next → swap
-                if (arr[j] > arr[j + 1]) {
-
-                    // Swap logic
-                    int temp = arr[j];
-                    arr[j] = arr[j + 1];
-                    arr[j + 1] = temp;
-                }
+            // Use equals() for string comparison
+            if (bogieIds[i].equals(key)) {
+                return true; // Early termination
             }
         }
-    }
 
-    // Utility to print array
-    public static void printArray(int[] arr) {
-        for (int val : arr) {
-            System.out.print(val + " ");
-        }
-        System.out.println();
+        return false; // Not found after full traversal
     }
 }
 
@@ -37,14 +22,16 @@ class BubbleSortUtil {
 public class Main {
     public static void main(String[] args) {
 
-        int[] capacities = {72, 56, 24, 70, 60};
+        String[] bogieIds = {"BG101","BG205","BG309","BG412","BG550"};
 
-        System.out.print("Before Sorting: ");
-        BubbleSortUtil.printArray(capacities);
+        String searchKey = "BG309";
 
-        BubbleSortUtil.bubbleSort(capacities);
+        boolean found = BogieSearchUtil.searchBogieById(bogieIds, searchKey);
 
-        System.out.print("After Sorting: ");
-        BubbleSortUtil.printArray(capacities);
+        if (found) {
+            System.out.println("Bogie found: " + searchKey);
+        } else {
+            System.out.println("Bogie not found: " + searchKey);
+        }
     }
 }
