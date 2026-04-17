@@ -1,35 +1,30 @@
-// ---------------- UC16: Bubble Sort Implementation ----------------
+import java.util.Arrays;
 
-class BubbleSortUtil {
+// ---------------- UC19: Binary Search ----------------
 
-    // Bubble Sort method
-    public static void bubbleSort(int[] arr) {
-        int n = arr.length;
+class BinarySearchUtil {
 
-        // Outer loop → number of passes
-        for (int i = 0; i < n - 1; i++) {
+    public static boolean binarySearch(String[] bogieIds, String key) {
 
-            // Inner loop → compare adjacent elements
-            for (int j = 0; j < n - 1 - i; j++) {
+        int low = 0;
+        int high = bogieIds.length - 1;
 
-                // If current > next → swap
-                if (arr[j] > arr[j + 1]) {
+        while (low <= high) {
 
-                    // Swap logic
-                    int temp = arr[j];
-                    arr[j] = arr[j + 1];
-                    arr[j + 1] = temp;
-                }
+            int mid = low + (high - low) / 2;
+
+            int comparison = key.compareTo(bogieIds[mid]);
+
+            if (comparison == 0) {
+                return true; // Found
+            } else if (comparison > 0) {
+                low = mid + 1; // Search right half
+            } else {
+                high = mid - 1; // Search left half
             }
         }
-    }
 
-    // Utility to print array
-    public static void printArray(int[] arr) {
-        for (int val : arr) {
-            System.out.print(val + " ");
-        }
-        System.out.println();
+        return false; // Not found
     }
 }
 
@@ -37,14 +32,19 @@ class BubbleSortUtil {
 public class Main {
     public static void main(String[] args) {
 
-        int[] capacities = {72, 56, 24, 70, 60};
+        String[] bogieIds = {"BG101","BG205","BG309","BG412","BG550"};
 
-        System.out.print("Before Sorting: ");
-        BubbleSortUtil.printArray(capacities);
+        // Ensure sorted (MANDATORY)
+        Arrays.sort(bogieIds);
 
-        BubbleSortUtil.bubbleSort(capacities);
+        String searchKey = "BG309";
 
-        System.out.print("After Sorting: ");
-        BubbleSortUtil.printArray(capacities);
+        boolean found = BinarySearchUtil.binarySearch(bogieIds, searchKey);
+
+        if (found) {
+            System.out.println("Bogie found: " + searchKey);
+        } else {
+            System.out.println("Bogie not found: " + searchKey);
+        }
     }
 }
